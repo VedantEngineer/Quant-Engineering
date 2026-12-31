@@ -1,0 +1,57 @@
+//! Module 01: returns and performance metrics.
+//! Replace one `todo!()` per cycle. See LESSON.md.
+#![allow(unused_variables)] // delete this line once every todo!() is gone
+
+#[derive(Debug, Clone, PartialEq)]
+pub enum MetricsError {
+    NotEnoughData { needed: usize, got: usize },
+    /// A price that is zero, negative, NaN or infinite.
+    InvalidPrice { index: usize },
+    ZeroVolatility,
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct Report {
+    pub total_return: f64,
+    pub annualised_volatility: f64,
+    /// Uses a risk-free rate of zero.
+    pub sharpe_ratio: f64,
+    pub max_drawdown: f64,
+}
+
+/// Fractional change between each pair of consecutive prices.
+pub fn simple_returns(prices: &[f64]) -> Result<Vec<f64>, MetricsError> {
+    todo!("cycles 1 to 3")
+}
+
+/// Compounded return over the whole series.
+pub fn total_return(returns: &[f64]) -> f64 {
+    todo!("cycle 4")
+}
+
+/// Standard deviation with an `n - 1` divisor.
+pub fn sample_std_dev(values: &[f64]) -> Result<f64, MetricsError> {
+    todo!("cycle 5")
+}
+
+pub fn annualised_volatility(returns: &[f64], periods_per_year: f64) -> Result<f64, MetricsError> {
+    todo!("cycle 6")
+}
+
+/// Annualised Sharpe ratio. `risk_free` is a rate per period, not per year.
+pub fn sharpe_ratio(
+    returns: &[f64],
+    risk_free: f64,
+    periods_per_year: f64,
+) -> Result<f64, MetricsError> {
+    todo!("cycle 7")
+}
+
+/// Largest fall from a running peak, as a positive fraction.
+pub fn max_drawdown(prices: &[f64]) -> Result<f64, MetricsError> {
+    todo!("cycle 8")
+}
+
+pub fn performance_report(prices: &[f64], periods_per_year: f64) -> Result<Report, MetricsError> {
+    todo!("cycle 9")
+}
