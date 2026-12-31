@@ -21,7 +21,23 @@ pub struct Report {
 
 /// Fractional change between each pair of consecutive prices.
 pub fn simple_returns(prices: &[f64]) -> Result<Vec<f64>, MetricsError> {
-    todo!("cycles 1 to 3")
+    let mut returns: Vec<f64> = Vec::new();
+    if prices.len() == 1 || prices.is_empty(){
+        return Err(MetricsError::NotEnoughData{
+            needed : 2,
+            got: prices.len(),
+        });
+    }
+    if let Some(index) = prices.iter().position(|el| *el == 0.0 || el.is_nan() || *el == f64::INFINITY || *el == f64::NEG_INFINITY || *el < 0.0){
+        return Err(MetricsError::InvalidPrice{
+            index : index,
+        } );
+    }
+    for pair in prices.windows(2){
+        returns.push((pair[1]/pair[0]) - 1.0)
+    }
+
+    Ok(returns)
 }
 
 /// Compounded return over the whole series.

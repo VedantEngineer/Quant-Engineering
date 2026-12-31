@@ -18,7 +18,6 @@ fn cycle_1_returns_are_fractional_changes_between_prices() {
 }
 
 #[test]
-#[ignore = "cycle 2"]
 fn cycle_2_one_price_is_not_enough_for_a_return() {
     assert_eq!(
         simple_returns(&[100.0]),
@@ -31,7 +30,6 @@ fn cycle_2_one_price_is_not_enough_for_a_return() {
 }
 
 #[test]
-#[ignore = "cycle 3"]
 fn cycle_3_bad_prices_are_rejected_with_their_position() {
     for bad in [0.0, -5.0, f64::NAN, f64::INFINITY] {
         assert_eq!(
