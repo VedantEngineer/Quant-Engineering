@@ -2,7 +2,7 @@
 
 I'm learning low-latency quant development by building each piece in Rust, test-first.
 
-**Status:** starting module 1 of 16. Nothing is solved yet, so the first test fails on purpose.
+**Status:** module 1 of 16, with cycles 1–3 of 10 done: calculating returns and rejecting bad input. Next is total return.
 
 ## What I'm building
 
