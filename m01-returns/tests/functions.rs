@@ -60,7 +60,6 @@ fn cycle_5_standard_deviation_uses_the_sample_divisor() {
 }
 
 #[test]
-#[ignore = "cycle 6"]
 fn cycle_6_volatility_scales_with_the_square_root_of_time() {
     let volatility = annualised_volatility(&[0.01, -0.01], 252.0).unwrap();
     assert_close(volatility, 0.224_499_443_206_436);

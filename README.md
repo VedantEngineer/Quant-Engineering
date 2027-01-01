@@ -2,7 +2,7 @@
 
 I'm learning low-latency quant development by building each piece in Rust, test-first.
 
-**Status:** module 1 of 16, with cycles 1–5 of 10 done: calculating returns, rejecting bad input, compounding and standard deviation. Next is annualised volatility.
+**Status:** module 1 of 16, with cycles 1–6 of 10 done: calculating returns, rejecting bad input, compounding, standard deviation and annualised volatility. Next is the Sharpe ratio.
 
 ## What I'm building
 

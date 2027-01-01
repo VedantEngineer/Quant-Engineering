@@ -76,8 +76,26 @@ pub fn sample_std_dev(values: &[f64]) -> Result<f64, MetricsError> {
     Ok(std_value)
 }
 
+/// Volatility of per-period returns, scaled to one year.
+///
+/// Multiplies the sample standard deviation by the square root of
+/// `periods_per_year` (252 for daily stock data, 12 for monthly). Variances
+/// add over independent periods, so volatility grows with the square root of
+/// time. Real returns are not fully independent, so this is an approximation.
+///
+/// Returns `NotEnoughData` for fewer than two returns.
 pub fn annualised_volatility(returns: &[f64], periods_per_year: f64) -> Result<f64, MetricsError> {
-    todo!("cycle 6")
+    if returns.len() < 2 {
+        return Err(MetricsError::NotEnoughData{
+            needed: 2,
+            got: returns.len(),
+        })
+    }
+    match sample_std_dev(returns) {
+        Ok(volatility) => return Ok(volatility * periods_per_year.sqrt() ),
+        Err(error) => return Err(error),
+    }
+    
 }
 
 /// Annualised Sharpe ratio. `risk_free` is a rate per period, not per year.
