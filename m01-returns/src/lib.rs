@@ -40,9 +40,20 @@ pub fn simple_returns(prices: &[f64]) -> Result<Vec<f64>, MetricsError> {
     Ok(returns)
 }
 
-/// Compounded return over the whole series.
+/// Compounded return over the whole series, as a fraction.
+///
+/// Each return `r` becomes a growth factor `1 + r`. The factors are multiplied
+/// together, then the starting 1 is removed. Simple returns cannot be added
+/// across time, because each one applies to the amount left by the one before.
+///
+/// For example, +10% then -10% gives `1.10 * 0.90 - 1 = -0.01`, a 1% loss.
+/// An empty slice gives 0, meaning no change.
 pub fn total_return(returns: &[f64]) -> f64 {
-    todo!("cycle 4")
+    let mut full_product : f64 = 1.0; 
+    for i in  returns{
+        full_product *= 1.0 + i; 
+    }
+    full_product - 1.0
 }
 
 /// Standard deviation with an `n - 1` divisor.

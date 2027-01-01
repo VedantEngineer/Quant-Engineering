@@ -45,7 +45,6 @@ fn cycle_3_bad_prices_are_rejected_with_their_position() {
 }
 
 #[test]
-#[ignore = "cycle 4"]
 fn cycle_4_equal_gain_and_loss_still_loses_money() {
     assert_close(total_return(&[0.10, -0.10]), -0.01);
 }

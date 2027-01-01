@@ -2,7 +2,7 @@
 
 I'm learning low-latency quant development by building each piece in Rust, test-first.
 
-**Status:** module 1 of 16, with cycles 1–3 of 10 done: calculating returns and rejecting bad input. Next is total return.
+**Status:** module 1 of 16, with cycles 1–4 of 10 done: calculating returns, rejecting bad input and compounding. Next is standard deviation.
 
 ## What I'm building
 
