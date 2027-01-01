@@ -56,9 +56,24 @@ pub fn total_return(returns: &[f64]) -> f64 {
     full_product - 1.0
 }
 
-/// Standard deviation with an `n - 1` divisor.
+/// Sample standard deviation: how far values typically sit from their mean.
+///
+/// Divides the sum of squared distances by `n - 1`, not `n`. The mean comes
+/// from the same sample, which makes the distances slightly too small, and
+/// the smaller divisor corrects the variance for that.
+///
+/// Returns `NotEnoughData` for fewer than two values. A single value has no
+/// spread to measure and would give `0 / 0`, which is NaN.
 pub fn sample_std_dev(values: &[f64]) -> Result<f64, MetricsError> {
-    todo!("cycle 5")
+    if values.len()  < 2{
+        return Err(MetricsError::NotEnoughData{
+            needed : 2,
+            got: values.len(),
+        });
+    }
+    let avg : f64 = values.iter().sum::<f64>() / values.len() as f64;
+    let std_value : f64 = (values.iter().map(|&a| (a - avg)*(a - avg)).sum::<f64>() / (values.len() as f64 - 1.0)).sqrt();
+    Ok(std_value)
 }
 
 pub fn annualised_volatility(returns: &[f64], periods_per_year: f64) -> Result<f64, MetricsError> {

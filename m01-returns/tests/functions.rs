@@ -50,7 +50,6 @@ fn cycle_4_equal_gain_and_loss_still_loses_money() {
 }
 
 #[test]
-#[ignore = "cycle 5"]
 fn cycle_5_standard_deviation_uses_the_sample_divisor() {
     let values = [2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0];
     assert_close(sample_std_dev(&values).unwrap(), 2.138_089_935_299_395);
